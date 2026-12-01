@@ -1,6 +1,6 @@
 package my.celium.org.itemhighlighter.client;
 
-import my.celium.org.itemhighlighter.HighlightKeys;
+import my.celium.org.itemhighlighter.Highlight;
 import my.celium.org.itemhighlighter.HighlightStore;
 import my.celium.org.itemhighlighter.ItemHighlighterMod;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -35,16 +35,16 @@ public final class TooltipLines {
         } catch (RuntimeException e) {
             // Fall through with the line shown; a broken config must not hide data.
         }
-        return HighlightStore.getColor(HighlightKeys.keyFor(stack)) != null;
+        return HighlightStore.of(stack) != null;
     }
 
     /** The colored line for a stack, or {@code null} when none applies. */
     public static Component lineFor(ItemStack stack) {
-        Integer color = HighlightStore.getColor(HighlightKeys.keyFor(stack));
-        if (color == null) {
+        Highlight highlight = HighlightStore.of(stack);
+        if (highlight == null) {
             return null;
         }
-        return line(color);
+        return line(highlight.effect().tint(highlight.rgb(), ItemHighlighterMod.effectTime()));
     }
 
     /** A {@code ★ Highlighted} line in the given packed color. */

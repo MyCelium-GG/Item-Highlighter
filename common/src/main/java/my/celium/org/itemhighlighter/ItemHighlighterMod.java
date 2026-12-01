@@ -21,7 +21,7 @@ import my.celium.org.util.TextUtil;
 public final class ItemHighlighterMod {
     public static final String ID = "itemhighlighter";
 
-    public static final ModMetadata META = ModMetadata.builder(ID, "ItemHighlighter", "1.3.0")
+    public static final ModMetadata META = ModMetadata.builder(ID, "ItemHighlighter", "1.4.0")
             .author("MyCelium")
             .website("https://www.curseforge.com/minecraft/mc-mods/item-highlighter-mod")
             .updateUrl("https://wiki.mycelium-gg.org/updates/itemhighlighter.json")
@@ -34,7 +34,9 @@ public final class ItemHighlighterMod {
     public static ConfigValue<Integer> defaultColor;
     public static ConfigValue<Boolean> showTooltipLine;
     public static ConfigValue<Boolean> hotbarHighlight;
+    public static ConfigValue<SlotStyle> slotStyle;
     public static ConfigValue<Boolean> worldGlow;
+    public static ConfigValue<Boolean> animations;
     public static ConfigValue<Boolean> matchComponents;
     public static MycelConfig config;
 
@@ -55,8 +57,12 @@ public final class ItemHighlighterMod {
                 "Append a colored \"★ Highlighted\" line to highlighted items' tooltips.");
         hotbarHighlight = builder.booleanValue("hotbarHighlight", true,
                 "Show a colored glow behind highlighted items in the hotbar, offhand, inventories and containers.");
+        slotStyle = builder.enumValue("slotStyle", SlotStyle.class, SlotStyle.GLOW,
+                "What a highlighted slot looks like: GLOW (soft glow with a bright edge), FRAME (only the edge) or FILL (evenly tinted).");
         worldGlow = builder.booleanValue("worldGlow", true,
-                "Give highlighted dropped items and item frames a glowing outline in the world.");
+                "Give highlighted dropped items and item frames a glowing outline in the world, in the highlight's exact color.");
+        animations = builder.booleanValue("animations", true,
+                "Let the pulse, rainbow, candy cane and Christmas lights effects move. When off they stand still.");
         matchComponents = builder.booleanValue("matchComponents", false,
                 "When true, only stacks identical to the highlighted one match (same enchantments, custom name, damage and other components). When false, every item of the same type highlights.");
         config = builder.build();
@@ -65,6 +71,15 @@ public final class ItemHighlighterMod {
 
     public static boolean isModEnabled() {
         return Mycel.isEnabled(ID) && enabled.get();
+    }
+
+    /** The time effects run on, in milliseconds; stands still when animations are off. */
+    public static long effectTime() {
+        try {
+            return animations.get() ? System.nanoTime() / 1_000_000L : 0L;
+        } catch (RuntimeException e) {
+            return 0L;
+        }
     }
 
     /** Reads the default color defensively clamped to its documented range. */

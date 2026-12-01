@@ -31,3 +31,6 @@ type="optional"
 versionRange="[${mycel_version},)"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="itemhighlighter.mixins.json"

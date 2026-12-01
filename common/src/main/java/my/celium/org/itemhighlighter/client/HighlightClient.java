@@ -1,21 +1,24 @@
 package my.celium.org.itemhighlighter.client;
 
-import java.lang.reflect.Field;
-
 import com.mojang.blaze3d.platform.InputConstants;
 
 import my.celium.org.client.MycelScreens;
+import my.celium.org.itemhighlighter.HighlightKeys;
+import my.celium.org.itemhighlighter.HighlightStats;
+import my.celium.org.itemhighlighter.HighlightStore;
+import my.celium.org.itemhighlighter.ItemHighlighterMod;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * The way into the menu: the highlight key (held item in the world, hovered
  * item in any inventory) and {@code /hl}. Key mappings do not fire while a
- * screen is open, so inventories read the bound key directly. Client only.
+ * screen is open, so containers pass their key presses on. Client only.
  */
 public final class HighlightClient {
 
@@ -26,9 +29,6 @@ public final class HighlightClient {
     private static boolean menuRequested;
     private static AbstractContainerScreen<?> requestedParent;
     private static ItemStack requestedItem = ItemStack.EMPTY;
-    private static boolean keyWasDown;
-    private static Field hoveredSlotField;
-    private static boolean hoveredSlotResolved;
 
     private HighlightClient() {
     }
@@ -45,7 +45,6 @@ public final class HighlightClient {
         if (minecraft == null) {
             return;
         }
-        EntityGlowSync.tickClient(minecraft);
         if (minecraft.player == null) {
             menuRequested = false;
             return;
@@ -63,43 +62,28 @@ public final class HighlightClient {
         }
     }
 
-    /** Opens the menu on the hovered item when the key goes down. Runs every frame. */
-    static void pollHoverKey(AbstractContainerScreen<?> screen) {
-        boolean down = isOpenKeyDown();
-        if (down && !keyWasDown && !(screen.getFocused() instanceof EditBox)) {
-            openOnHovered(screen);
-        }
-        keyWasDown = down;
-    }
-
-    /** Opens the menu on the item under the cursor, if any. */
-    static void openOnHovered(AbstractContainerScreen<?> screen) {
-        Slot slot = hoveredSlot(screen);
-        if (slot != null && slot.hasItem()) {
-            requestMenu(screen, slot.getItem());
-        }
-    }
-
-    private static boolean isOpenKeyDown() {
-        try {
-            InputConstants.Key key = InputConstants.getKey(OPEN_KEY.saveString());
-            return key.getType() == KeyInput.KEYBOARD && KeyInput.isDown(key);
-        } catch (RuntimeException e) {
+    /**
+     * The highlight key in a container, over an item: opens the menu on it, or with Shift marks or
+     * unmarks it right away with the highlight used last. Returns whether the key was used.
+     */
+    public static boolean keyPressed(AbstractContainerScreen<?> screen, Slot hovered, KeyEvent event) {
+        if (!ItemHighlighterMod.isModEnabled() || hovered == null || !hovered.hasItem()
+                || screen.getFocused() instanceof EditBox || !OPEN_KEY.matches(event)) {
             return false;
         }
+        if (event.hasShiftDown()) {
+            toggle(hovered.getItem());
+        } else {
+            requestMenu(screen, hovered.getItem());
+        }
+        return true;
     }
 
-    private static Slot hoveredSlot(AbstractContainerScreen<?> screen) {
-        try {
-            if (!hoveredSlotResolved) {
-                hoveredSlotResolved = true;
-                Field field = AbstractContainerScreen.class.getDeclaredField("hoveredSlot");
-                field.setAccessible(true);
-                hoveredSlotField = field;
-            }
-            return hoveredSlotField == null ? null : (Slot) hoveredSlotField.get(screen);
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            return null;
+    private static void toggle(ItemStack stack) {
+        String key = HighlightKeys.keyFor(stack);
+        HighlightStats.count("quick_toggle");
+        if (!HighlightStore.remove(key)) {
+            HighlightStore.set(key, HighlightStore.lastUsed());
         }
     }
 }

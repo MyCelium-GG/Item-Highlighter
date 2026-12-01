@@ -11,9 +11,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import my.celium.org.Mycel;
-import my.celium.org.itemhighlighter.client.ContainerHighlight;
-import my.celium.org.itemhighlighter.client.EntityGlowSync;
-import my.celium.org.itemhighlighter.client.HotbarHighlight;
 import my.celium.org.testing.MycelTesting;
 
 /** The mod boots on Mycel with a tiny, well-defaulted config. */
@@ -54,23 +51,5 @@ class ItemHighlighterModTest {
     @Test
     void defaultColorClamps() {
         assertEquals(0xFFA657, ItemHighlighterMod.effectiveDefaultColor());
-    }
-
-    @Test
-    void hotbarRenderToleratesNulls() {
-        // Loader HUD hooks must never crash the frame.
-        HotbarHighlight.render(null);
-    }
-
-    @Test
-    void containerRenderToleratesNulls() {
-        // Loader screen hooks must never crash the frame.
-        ContainerHighlight.renderScreen(null, null, 0, 0);
-    }
-
-    @Test
-    void glowTickToleratesNulls() {
-        // Loader tick hooks must never crash the tick.
-        EntityGlowSync.tickClient(null);
     }
 }

@@ -7,13 +7,16 @@ Give any item a color and spot it instantly. Hover an item in any inventory, pre
 - Press H in the world to open the menu on the item you hold, or use `/hl`
 - Search every item, so you can mark things you don't have yet
 - Pick from a palette or color picker, or type a hex code, with a live preview
+- Give each item an effect: solid, pulse, rainbow, candy cane or Christmas lights
+- Three slot styles: glow, frame or fill
+- Shift + H over an item marks or unmarks it with your last highlight
 - Each item type keeps its own color, saved across restarts
 - `matchComponents` narrows a highlight to the exact item you hold
 - `/hl #RRGGBB`, `/hl clear` and `/hl list` still work if you prefer commands
 
 ![The highlight menu with item search, color palette and color picker](https://wiki.mycelium-gg.org/itemhighlighter/img/menu.png)
 
-World outlines use the closest of Minecraft's 16 team colors, and the menu shows which one you'll get.
+World outlines use the exact color you picked.
 
 ## Install
 

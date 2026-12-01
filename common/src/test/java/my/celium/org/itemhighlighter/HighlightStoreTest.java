@@ -24,11 +24,11 @@ class HighlightStoreTest {
 
     @Test
     void setGetRemove() {
-        assertNull(HighlightStore.getColor("minecraft:diamond_sword"));
+        assertNull(HighlightStore.get("minecraft:diamond_sword"));
         HighlightStore.setColor("minecraft:diamond_sword", 0xFF55AA);
-        assertEquals(0xFF55AA, HighlightStore.getColor("minecraft:diamond_sword"));
+        assertEquals(0xFF55AA, HighlightStore.get("minecraft:diamond_sword").rgb());
         assertTrue(HighlightStore.remove("minecraft:diamond_sword"));
-        assertNull(HighlightStore.getColor("minecraft:diamond_sword"));
+        assertNull(HighlightStore.get("minecraft:diamond_sword"));
         assertFalse(HighlightStore.remove("minecraft:diamond_sword"));
     }
 
@@ -39,7 +39,7 @@ class HighlightStoreTest {
         HighlightStore.setColor("minecraft:diamond", 0x333333);
         assertEquals(java.util.List.of("minecraft:diamond", "minecraft:emerald"),
                 java.util.List.copyOf(HighlightStore.entries().keySet()));
-        assertEquals(0x333333, HighlightStore.getColor("minecraft:diamond"));
+        assertEquals(0x333333, HighlightStore.get("minecraft:diamond").rgb());
     }
 
     @Test
@@ -55,8 +55,8 @@ class HighlightStoreTest {
         HighlightStore.setColor("minecraft:torch", 0x00AAAA);
         HighlightStore.setColor("minecraft:ender_pearl", 0x55FFFF);
         HighlightStore.load(tempDir);
-        assertEquals(0x00AAAA, HighlightStore.getColor("minecraft:torch"));
-        assertEquals(0x55FFFF, HighlightStore.getColor("minecraft:ender_pearl"));
+        assertEquals(0x00AAAA, HighlightStore.get("minecraft:torch").rgb());
+        assertEquals(0x55FFFF, HighlightStore.get("minecraft:ender_pearl").rgb());
     }
 
     @Test
@@ -66,6 +66,39 @@ class HighlightStoreTest {
         HighlightStore.load(tempDir);
         HighlightStore.setColor("minecraft:torch", 0x00AAAA);
         assertEquals("{ \"highlights\": { broken", Files.readString(tempDir.resolve(HighlightStore.FILE_NAME + ".broken")));
-        assertEquals(0x00AAAA, HighlightStore.getColor("minecraft:torch"));
+        assertEquals(0x00AAAA, HighlightStore.get("minecraft:torch").rgb());
+    }
+
+    @Test
+    void effectsSurviveReload() {
+        HighlightStore.load(tempDir);
+        HighlightStore.set("minecraft:torch", new Highlight(0x00AAAA, HighlightEffect.CANDY_CANE));
+        HighlightStore.setColor("minecraft:ender_pearl", 0x55FFFF);
+        HighlightStore.load(tempDir);
+        assertEquals(new Highlight(0x00AAAA, HighlightEffect.CANDY_CANE), HighlightStore.get("minecraft:torch"));
+        assertEquals(HighlightEffect.SOLID, HighlightStore.get("minecraft:ender_pearl").effect());
+    }
+
+    @Test
+    void readsFilesFromBeforeEffects() throws Exception {
+        Files.writeString(tempDir.resolve(HighlightStore.FILE_NAME), "{ \"highlights\": { \"minecraft:torch\": 43690 } }");
+        HighlightStore.load(tempDir);
+        assertEquals(new Highlight(0x00AAAA, HighlightEffect.SOLID), HighlightStore.get("minecraft:torch"));
+    }
+
+    @Test
+    void pickingAColorDropsEffectsThatHideIt() {
+        HighlightStore.set("minecraft:torch", new Highlight(0x00AAAA, HighlightEffect.RAINBOW));
+        HighlightStore.setColor("minecraft:torch", 0x123456);
+        assertEquals(new Highlight(0x123456, HighlightEffect.SOLID), HighlightStore.get("minecraft:torch"));
+        HighlightStore.set("minecraft:torch", new Highlight(0x00AAAA, HighlightEffect.PULSE));
+        HighlightStore.setColor("minecraft:torch", 0x123456);
+        assertEquals(HighlightEffect.PULSE, HighlightStore.get("minecraft:torch").effect());
+    }
+
+    @Test
+    void quickToggleUsesTheLastHighlight() {
+        HighlightStore.set("minecraft:torch", new Highlight(0x00AAAA, HighlightEffect.LIGHTS));
+        assertEquals(new Highlight(0x00AAAA, HighlightEffect.LIGHTS), HighlightStore.lastUsed());
     }
 }

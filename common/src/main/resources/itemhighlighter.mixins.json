@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "my.celium.org.itemhighlighter.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ContainerScreenMixin",
+    "EntityRendererMixin",
+    "HotbarMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

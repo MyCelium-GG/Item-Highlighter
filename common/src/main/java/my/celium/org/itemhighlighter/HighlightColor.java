@@ -170,31 +170,6 @@ public final class HighlightColor {
         return LEGACY.get(Character.toLowerCase(body.charAt(0)));
     }
 
-    /**
-     * Nearest legacy palette code ({@code '0'}-{@code '9'}, {@code 'a'}-{
-     * {@code 'f'}}) for a packed {@code 0xRRGGBB} color, by RGB distance.
-     * Used for world outlines, which only support the 16 palette colors.
-     */
-    public static char nearestLegacyCode(int rgb) {
-        int r = (rgb >> 16) & 0xFF;
-        int g = (rgb >> 8) & 0xFF;
-        int b = rgb & 0xFF;
-        char best = 'f';
-        int bestDist = Integer.MAX_VALUE;
-        for (Map.Entry<Character, Integer> entry : LEGACY.entrySet()) {
-            int palette = entry.getValue();
-            int dr = r - ((palette >> 16) & 0xFF);
-            int dg = g - ((palette >> 8) & 0xFF);
-            int db = b - (palette & 0xFF);
-            int dist = dr * dr + dg * dg + db * db;
-            if (dist < bestDist) {
-                bestDist = dist;
-                best = entry.getKey();
-            }
-        }
-        return best;
-    }
-
     /** Packs 6 hex digits, or {@code null} when they are not all hex. */
     private static Integer parseHex(String hex) {
         if (hex == null || hex.length() != 6) {

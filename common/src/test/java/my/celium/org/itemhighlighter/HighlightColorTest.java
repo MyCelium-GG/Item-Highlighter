@@ -82,17 +82,6 @@ class HighlightColorTest {
     }
 
     @Test
-    void nearestPalette() {
-        assertEquals('a', HighlightColor.nearestLegacyCode(0x55FF55));
-        assertEquals('c', HighlightColor.nearestLegacyCode(0xFF5555));
-        assertEquals('0', HighlightColor.nearestLegacyCode(0x000000));
-        assertEquals('f', HighlightColor.nearestLegacyCode(0xFFFFFF));
-        // Near-gold maps to gold, near-cyan to aqua.
-        assertEquals('6', HighlightColor.nearestLegacyCode(0xFFAA00));
-        assertEquals('b', HighlightColor.nearestLegacyCode(0x55FFFF));
-    }
-
-    @Test
     void hsvRoundTrips() {
         for (HighlightColor.Preset preset : HighlightColor.PRESETS) {
             float[] hsv = HighlightColor.toHsv(preset.rgb());

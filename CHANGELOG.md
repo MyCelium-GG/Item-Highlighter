@@ -6,6 +6,23 @@ ItemHighlighter is versioned semantically (`MAJOR.MINOR.PATCH`).
 It runs on Minecraft 26.3, 26.2 and 26.1 (Fabric + Forge + NeoForge, Java 25) and requires
  [Mycel](https://github.com/MyCelium-GG/MyCel-Lib) (`my.celium.org`).
 
+## [1.4.0] - Unreleased
+
+### Added
+- Effects for each item: solid, pulse, rainbow and, for Christmas, candy cane and Christmas lights. The menu shows them live; they move in slots and on world outlines. Turn the motion off with `animations`.
+- Slot styles: glow, frame or fill (`slotStyle`).
+- Shift + the highlight key over an item in any inventory marks it with the highlight you used last, or unmarks it.
+- The highlight and inventory keys close the menu.
+
+### Changed
+- The menu looks like a vanilla screen now: a grey window with inventory slots, normal Minecraft buttons and the creative inventory's scrollbar. Your highlights and all items have a tab each.
+- World outlines show the exact color you picked instead of the closest of 16.
+- A softer slot glow, drawn behind the item, so icons, counts and durability bars look exactly as in vanilla.
+
+### Fixed
+- Left-handed players: the offhand slot's highlight was on the wrong side of the hotbar.
+- World outlines no longer change an item's team or glowing state on your client.
+
 ## [1.3.0] - 2026-11-19
 
 ### Added

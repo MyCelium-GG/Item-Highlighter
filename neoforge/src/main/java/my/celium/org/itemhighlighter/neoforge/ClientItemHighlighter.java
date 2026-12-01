@@ -6,10 +6,8 @@ import com.mojang.datafixers.util.Either;
 
 import my.celium.org.itemhighlighter.HighlightStore;
 import my.celium.org.itemhighlighter.ItemHighlighterMod;
-import my.celium.org.itemhighlighter.client.ContainerHighlight;
 import my.celium.org.itemhighlighter.client.HighlightActions;
 import my.celium.org.itemhighlighter.client.HighlightClient;
-import my.celium.org.itemhighlighter.client.HotbarHighlight;
 import my.celium.org.itemhighlighter.client.TooltipLines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
@@ -19,9 +17,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -38,20 +34,9 @@ public final class ClientItemHighlighter {
     public static void register(IEventBus modBus) {
         HighlightStore.load();
         modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(HighlightClient.OPEN_KEY));
-        NeoForge.EVENT_BUS.addListener(ClientItemHighlighter::onRenderGui);
-        NeoForge.EVENT_BUS.addListener(ClientItemHighlighter::onScreenForeground);
         NeoForge.EVENT_BUS.addListener(ClientItemHighlighter::onGatherTooltip);
         NeoForge.EVENT_BUS.addListener(ClientItemHighlighter::onClientTick);
         NeoForge.EVENT_BUS.addListener(ClientItemHighlighter::onRegisterCommands);
-    }
-
-    private static void onRenderGui(RenderGuiEvent.Post event) {
-        HotbarHighlight.render(event.getGuiGraphics());
-    }
-
-    private static void onScreenForeground(ScreenEvent.Render.Foreground event) {
-        ContainerHighlight.renderScreen(event.getGuiGraphics(), event.getScreen(), event.getMouseX(),
-                event.getMouseY());
     }
 
     private static void onGatherTooltip(RenderTooltipEvent.GatherComponents event) {

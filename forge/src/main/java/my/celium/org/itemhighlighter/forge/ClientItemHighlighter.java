@@ -6,33 +6,25 @@ import com.mojang.datafixers.util.Either;
 
 import my.celium.org.itemhighlighter.HighlightStore;
 import my.celium.org.itemhighlighter.ItemHighlighterMod;
-import my.celium.org.itemhighlighter.client.ContainerHighlight;
 import my.celium.org.itemhighlighter.client.HighlightActions;
 import my.celium.org.itemhighlighter.client.HighlightClient;
-import my.celium.org.itemhighlighter.client.HotbarHighlight;
 import my.celium.org.itemhighlighter.client.TooltipLines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
-import net.minecraftforge.client.event.ContainerScreenEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RenderTooltipEvent;
 import net.minecraftforge.event.TickEvent;
 
 public final class ClientItemHighlighter {
-    private static final String HUD_PATH = "highlight-hud";
     private static final String COMMAND_ROOT = "hl";
     private static final String ARGUMENT_COLOR = "color";
     private static final String LITERAL_CLEAR = "clear";
     private static final String LITERAL_LIST = "list";
-    private static final Identifier HUD_ID =
-            Identifier.fromNamespaceAndPath(ItemHighlighterMod.ID, HUD_PATH);
 
     private ClientItemHighlighter() {
     }
@@ -40,23 +32,13 @@ public final class ClientItemHighlighter {
     public static void register() {
         HighlightStore.load();
         RegisterKeyMappingsEvent.BUS.addListener(event -> event.register(HighlightClient.OPEN_KEY));
-        AddGuiOverlayLayersEvent.BUS.addListener(ClientItemHighlighter::onAddLayers);
-        ContainerScreenEvent.Render.Foreground.BUS.addListener(ClientItemHighlighter::onContainerForeground);
         RenderTooltipEvent.GatherComponents.BUS.addListener(ClientItemHighlighter::onGatherTooltip);
         TickEvent.ClientTickEvent.Post.BUS.addListener(ClientItemHighlighter::onClientTick);
         RegisterClientCommandsEvent.BUS.addListener(ClientItemHighlighter::onRegisterCommands);
     }
 
-    private static void onAddLayers(AddGuiOverlayLayersEvent event) {
-        event.getLayeredDraw().add(HUD_ID, (gfx, tracker) -> HotbarHighlight.render(gfx));
-    }
-
-    private static void onContainerForeground(ContainerScreenEvent.Render.Foreground event) {
-        ContainerHighlight.renderScreen(event.getGuiGraphics(), event.getContainerScreen(), event.getMouseX(),
-                event.getMouseY());
-    }
-
-    private static void onGatherTooltip(RenderTooltipEvent.GatherComponents event) {        if (TooltipLines.applies(event.getItemStack())) {
+    private static void onGatherTooltip(RenderTooltipEvent.GatherComponents event) {
+        if (TooltipLines.applies(event.getItemStack())) {
             Component line = TooltipLines.lineFor(event.getItemStack());
             if (line != null) {
                 event.getTooltipElements()

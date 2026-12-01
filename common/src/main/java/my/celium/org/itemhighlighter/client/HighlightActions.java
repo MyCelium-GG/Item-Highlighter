@@ -2,6 +2,7 @@ package my.celium.org.itemhighlighter.client;
 
 import java.util.Map;
 
+import my.celium.org.itemhighlighter.Highlight;
 import my.celium.org.itemhighlighter.HighlightColor;
 import my.celium.org.itemhighlighter.HighlightKeys;
 import my.celium.org.itemhighlighter.HighlightStore;
@@ -110,15 +111,15 @@ public final class HighlightActions {
 
     /** Lists every highlighted item. */
     public static Result list() {
-        Map<String, Integer> entries = HighlightStore.entries();
+        Map<String, Highlight> entries = HighlightStore.entries();
         if (entries.isEmpty()) {
             return new Result(1,
                     Component.translatable("itemhighlighter.msg.none"), true);
         }
         MutableComponent message = Component.translatable("itemhighlighter.msg.list");
-        for (Map.Entry<String, Integer> entry : entries.entrySet()) {
+        for (Map.Entry<String, Highlight> entry : entries.entrySet()) {
             message.append(Component.literal("\n"));
-            message.append(swatch(entry.getValue()));
+            message.append(swatch(entry.getValue().rgb()));
             message.append(Component.literal(" " + HighlightKeys.displayId(entry.getKey())));
             if (HighlightKeys.isExactKey(entry.getKey())) {
                 message.append(" ").append(Component.translatable("itemhighlighter.exact"));

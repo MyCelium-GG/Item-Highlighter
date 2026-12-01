@@ -1,12 +1,14 @@
 package my.celium.org.itemhighlighter;
 
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 import my.celium.org.Mycel;
 import my.celium.org.data.MycelDataFile;
 import my.celium.org.logging.MycelLog;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Persistent client storage for highlighted items.
@@ -14,8 +16,8 @@ import my.celium.org.logging.MycelLog;
  * <p>Keys are item registry ids (e.g. {@code "minecraft:diamond_sword"}), so
  * every stack of that item highlights at once - or, when
  * {@code matchComponents} is enabled, exact per-stack keys (see
- * {@link HighlightKeys}) so only identical items match. Values are packed
- * {@code 0xRRGGBB} colors. Lives in
+ * {@link HighlightKeys}) so only identical items match. Colors and effects are
+ * saved in separate maps, so older versions still read the colors. Lives in
  * {@code config/itemhighlighter_data.json} (alongside Mycel's own config
  * dir), so highlights survive restarts. Small enough to rewrite wholesale on
  * every mutation. {@link MycelDataFile} keeps a broken file aside instead of
@@ -26,14 +28,18 @@ public final class HighlightStore {
     /** Maximum highlighted items kept; oldest entries are dropped first. */
     static final int MAX_ENTRIES = 256;
 
-    private static final Map<String, Integer> DATA = new LinkedHashMap<>();
+    private static final Map<String, Highlight> DATA = new LinkedHashMap<>();
+    /** How many keys each item id has, so most stacks are ruled out without building their key. */
+    private static final Map<String, Integer> TYPES = new HashMap<>();
     private static MycelDataFile file;
+    private static Highlight lastUsed;
 
     private HighlightStore() {
     }
 
     private static final class Root {
         Map<String, Integer> highlights = new LinkedHashMap<>();
+        Map<String, String> effects = new LinkedHashMap<>();
     }
 
     /** Loads from Mycel's config dir (client). */
@@ -48,6 +54,8 @@ public final class HighlightStore {
     /** Loads from an explicit directory (used by tests). */
     public static synchronized void load(Path dir) {
         DATA.clear();
+        TYPES.clear();
+        lastUsed = null;
         file = dir == null ? null : MycelDataFile.at(ItemHighlighterMod.META, dir.resolve(FILE_NAME));
         if (file == null) {
             return;
@@ -57,39 +65,53 @@ public final class HighlightStore {
             for (Map.Entry<String, Integer> entry : root.highlights.entrySet()) {
                 if (entry.getKey() != null && !entry.getKey().isBlank() && entry.getValue() != null
                         && entry.getValue() >= 0 && entry.getValue() <= 0xFFFFFF) {
-                    DATA.put(entry.getKey(), entry.getValue());
+                    String effect = root.effects == null ? null : root.effects.get(entry.getKey());
+                    put(entry.getKey(), new Highlight(entry.getValue(), HighlightEffect.byId(effect)));
                 }
             }
         }
     }
 
-    /** Highlight color for an item id, or {@code null} when unhighlighted. */
-    public static synchronized Integer getColor(String itemId) {
-        return itemId == null ? null : DATA.get(itemId);
+    /** Highlight of a storage key, or {@code null} when unhighlighted. */
+    public static synchronized Highlight get(String key) {
+        return key == null ? null : DATA.get(key);
+    }
+
+    /** Highlight of a stack, or {@code null}. Cheap for stacks of items that have none. */
+    public static synchronized Highlight of(ItemStack stack) {
+        if (DATA.isEmpty() || stack == null || stack.isEmpty()) {
+            return null;
+        }
+        if (!TYPES.containsKey(HighlightKeys.typeId(stack))) {
+            return null;
+        }
+        return DATA.get(HighlightKeys.keyFor(stack));
     }
 
     /** Highlights (or recolors) an item. Persists. */
-    public static synchronized void setColor(String itemId, int rgb) {
-        if (itemId == null || itemId.isBlank()) {
+    public static synchronized void setColor(String key, int rgb) {
+        Highlight current = get(key);
+        set(key, current == null ? new Highlight(rgb, HighlightEffect.SOLID) : current.recolored(rgb));
+    }
+
+    /** Highlights an item, or changes how it is highlighted. Persists. */
+    public static synchronized void set(String key, Highlight highlight) {
+        if (key == null || key.isBlank() || highlight == null) {
             return;
         }
         // Recoloring keeps the item's place; only a new item can push one out.
-        while (!DATA.containsKey(itemId) && DATA.size() > MAX_ENTRIES - 1) {
-            var oldest = DATA.keySet().iterator();
-            if (!oldest.hasNext()) {
-                break;
-            }
-            oldest.next();
-            oldest.remove();
+        while (!DATA.containsKey(key) && DATA.size() > MAX_ENTRIES - 1) {
+            drop(DATA.keySet().iterator().next());
         }
-        HighlightStats.count(DATA.containsKey(itemId) ? "recolor" : "highlight");
-        DATA.put(itemId, rgb & 0xFFFFFF);
+        HighlightStats.count(DATA.containsKey(key) ? "recolor" : "highlight");
+        put(key, highlight);
+        lastUsed = highlight;
         save();
     }
 
     /** Removes an item's highlight. Returns whether one existed. Persists. */
-    public static synchronized boolean remove(String itemId) {
-        if (itemId == null || DATA.remove(itemId) == null) {
+    public static synchronized boolean remove(String key) {
+        if (key == null || !drop(key)) {
             return false;
         }
         HighlightStats.count("clear");
@@ -97,14 +119,36 @@ public final class HighlightStore {
         return true;
     }
 
-    /** Snapshot of item id to packed color for every highlighted item. */
-    public static synchronized Map<String, Integer> entries() {
+    /** The highlight picked last, for the quick toggle; the default color until one is picked. */
+    public static synchronized Highlight lastUsed() {
+        return lastUsed != null ? lastUsed
+                : new Highlight(ItemHighlighterMod.effectiveDefaultColor(), HighlightEffect.SOLID);
+    }
+
+    private static void put(String key, Highlight highlight) {
+        if (DATA.put(key, highlight) == null) {
+            TYPES.merge(HighlightKeys.displayId(key), 1, Integer::sum);
+        }
+    }
+
+    private static boolean drop(String key) {
+        if (DATA.remove(key) == null) {
+            return false;
+        }
+        TYPES.computeIfPresent(HighlightKeys.displayId(key), (id, count) -> count > 1 ? count - 1 : null);
+        return true;
+    }
+
+    /** Snapshot of storage key to highlight for every highlighted item. */
+    public static synchronized Map<String, Highlight> entries() {
         return new LinkedHashMap<>(DATA);
     }
 
     /** Forgets everything (used by tests). Does not touch disk. */
     static synchronized void clearForTesting() {
         DATA.clear();
+        TYPES.clear();
+        lastUsed = null;
         file = null;
     }
 
@@ -113,7 +157,12 @@ public final class HighlightStore {
             return;
         }
         Root root = new Root();
-        root.highlights.putAll(DATA);
+        DATA.forEach((key, highlight) -> {
+            root.highlights.put(key, highlight.rgb());
+            if (highlight.effect() != HighlightEffect.SOLID) {
+                root.effects.put(key, highlight.effect().id());
+            }
+        });
         file.write(root);
     }
 }
