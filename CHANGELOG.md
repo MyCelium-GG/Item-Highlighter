@@ -6,7 +6,7 @@ ItemHighlighter is versioned semantically (`MAJOR.MINOR.PATCH`).
 It runs on Minecraft 26.3, 26.2 and 26.1 (Fabric + Forge + NeoForge, Java 25) and requires
  [Mycel](https://github.com/MyCelium-GG/MyCel-Lib) (`my.celium.org`).
 
-## [1.4.0] - Unreleased
+## [1.4.0] - 2026-12-02
 
 ### Added
 - Effects for each item: solid, pulse, rainbow and, for Christmas, candy cane and Christmas lights. The menu shows them live; they move in slots and on world outlines. Turn the motion off with `animations`.
