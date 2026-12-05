@@ -6,14 +6,14 @@ import my.celium.org.itemhighlighter.Highlight;
 import my.celium.org.itemhighlighter.HighlightEffect;
 import my.celium.org.itemhighlighter.ItemHighlighterMod;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractButton;
+import my.celium.org.itemhighlighter.compat.CompatButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 
 /** A slot that shows one effect live, in the color being edited. Client only. */
-final class EffectButton extends AbstractButton {
+final class EffectButton extends CompatButton {
     static final int SIZE = 18;
 
     private final HighlightEffect effect;
@@ -34,10 +34,10 @@ final class EffectButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extractButton(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         VanillaUi.slot(gfx, getX(), getY());
         SlotHighlight.draw(gfx, new Highlight(current.get().rgb(), effect), ItemHighlighterMod.slotStyle.get(), getX() + 1, getY() + 1);
-        if (isHoveredOrFocused()) {
+        if (highlighted()) {
             gfx.fill(getX() + 1, getY() + 1, getX() + SIZE - 1, getY() + SIZE - 1, VanillaUi.HOVER);
         }
         if (current.get().effect() == effect) {

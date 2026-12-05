@@ -6,7 +6,7 @@ import my.celium.org.itemhighlighter.HighlightStore;
 import my.celium.org.itemhighlighter.ItemHighlighterMod;
 import my.celium.org.itemhighlighter.SlotStyle;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import my.celium.org.itemhighlighter.compat.Pipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -45,7 +45,7 @@ public final class SlotHighlight {
         float strength = effect.strength(now);
         int tint = effect.tint(highlight.rgb(), now);
         switch (style) {
-            case GLOW -> gfx.blitSprite(RenderPipelines.GUI_TEXTURED, GLOW, x, y, SIZE, SIZE, argb(tint, strength));
+            case GLOW -> gfx.blitSprite(Pipelines.TEXTURED, GLOW, x, y, SIZE, SIZE, argb(tint, strength));
             case FILL -> gfx.fill(x, y, x + SIZE, y + SIZE, argb(tint, 0.7f * strength));
             case FRAME -> gfx.fill(x + 1, y + 1, x + SIZE - 1, y + SIZE - 1, argb(tint, 0.18f * strength));
         }

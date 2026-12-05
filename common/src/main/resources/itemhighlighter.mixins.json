@@ -6,7 +6,8 @@
   "client": [
     "ContainerScreenMixin",
     "EntityRendererMixin",
-    "HotbarMixin"
+    "HotbarMixin",
+    "SlotGlowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

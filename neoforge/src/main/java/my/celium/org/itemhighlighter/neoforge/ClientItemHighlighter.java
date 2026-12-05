@@ -1,5 +1,6 @@
 package my.celium.org.itemhighlighter.neoforge;
 
+import my.celium.org.command.Arguments;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.datafixers.util.Either;
@@ -66,7 +67,7 @@ public final class ClientItemHighlighter {
                         .executes(context -> deliver(context.getSource(), HighlightActions.clearHeld())))
                 .then(Commands.literal(LITERAL_LIST)
                         .executes(context -> deliver(context.getSource(), HighlightActions.list())))
-                .then(Commands.argument(ARGUMENT_COLOR, StringArgumentType.greedyString())
+                .then(Commands.argument(ARGUMENT_COLOR, Arguments.greedyString())
                         .executes(context -> deliver(context.getSource(),
                                 HighlightActions.dispatchColorArgument(
                                         StringArgumentType.getString(context, ARGUMENT_COLOR)))))

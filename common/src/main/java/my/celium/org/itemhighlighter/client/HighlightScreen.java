@@ -1,5 +1,6 @@
 package my.celium.org.itemhighlighter.client;
 
+import my.celium.org.itemhighlighter.compat.ClientCompat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -22,7 +23,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.Screen;
+import my.celium.org.itemhighlighter.compat.CompatScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -42,7 +43,7 @@ import net.minecraft.world.item.Items;
  * a grid of slots on the left, the selected item with its colors and effect on the right. Whatever
  * you pick applies right away. Client only.
  */
-public final class HighlightScreen extends Screen {
+public final class HighlightScreen extends CompatScreen {
     private static final int MAX_W = 342;
     private static final int MAX_H = 204;
     private static final int PAD = 8;
@@ -359,8 +360,8 @@ public final class HighlightScreen extends Screen {
         removeButton.active = highlighted();
         mineTab.active = showAll;
         allTab.active = !showAll;
-        hex.visible = selected();
-        effectButtons.forEach(button -> button.visible = selected());
+        ClientCompat.setVisible(hex, selected());
+        effectButtons.forEach(button -> ClientCompat.setVisible(button, selected()));
     }
 
     private void onHexTyped(String text) {
@@ -432,8 +433,8 @@ public final class HighlightScreen extends Screen {
 
     /** The world (dimmed and blurred as usual), then the grey window under the widgets. */
     @Override
-    public void extractBackground(GuiGraphicsExtractor gfx, int mx, int my, float a) {
-        super.extractBackground(gfx, mx, my, a);
+    protected void extractBg(GuiGraphicsExtractor gfx, int mx, int my, float a) {
+        super.extractBg(gfx, mx, my, a);
         VanillaUi.panel(gfx, px, py, pw, ph);
         VanillaUi.label(gfx, font, title.getString(), leftX(), py + 7, VanillaUi.LABEL, leftW());
         String count = VanillaUi.fit(font, tr("screen.count", HighlightStore.entries().size()), rightW());
@@ -441,8 +442,8 @@ public final class HighlightScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mx, int my, float a) {
-        super.extractRenderState(gfx, mx, my, a);
+    protected void extract(GuiGraphicsExtractor gfx, int mx, int my, float a) {
+        extractWidgets(gfx, mx, my, a);
         drawGrid(gfx, mx, my);
         if (selected()) {
             drawSelected(gfx);

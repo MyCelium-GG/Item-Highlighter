@@ -1,5 +1,6 @@
 package my.celium.org.itemhighlighter.fabric;
 
+import my.celium.org.command.Arguments;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
@@ -55,7 +56,7 @@ public final class ItemHighlighterFabricClient implements ClientModInitializer {
                 .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal(LITERAL_LIST)
                         .executes(context -> deliver(context.getSource(), HighlightActions.list())))
                 .then(RequiredArgumentBuilder.<FabricClientCommandSource, String>argument(
-                                ARGUMENT_COLOR, StringArgumentType.greedyString())
+                                ARGUMENT_COLOR, Arguments.greedyString())
                         .executes(context -> deliver(context.getSource(),
                                 HighlightActions.dispatchColorArgument(
                                         StringArgumentType.getString(context, ARGUMENT_COLOR)))))
