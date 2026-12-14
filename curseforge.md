@@ -1,31 +1,49 @@
-# ItemHighlighter
+![ItemHighlighter](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/title.png)
 
-Give any item a color and spot it instantly. Hover an item in any inventory, press H and pick a color. It gets a soft glow in your hotbar and every inventory, with the icon and stack count still fully readable, a glowing outline when it lies in the world or sits in an item frame, and a colored `★ Highlighted` tooltip line.
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/itemhighlighter/)[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/row-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
 
-![A chest of mining loot where the highlighted diamonds and emeralds glow in their own colors](https://wiki.mycelium-gg.org/itemhighlighter/img/chest.png)
+![Highlighted items lying in the world with glowing outlines](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/world-glow.png)
 
-- Press H in the world to open the menu on the item you hold, or use `/hl`
-- Search every item, so you can mark things you don't have yet
-- Pick from a palette or color picker, or type a hex code, with a live preview
-- Give each item an effect: solid, pulse, rainbow, candy cane or Christmas lights
-- Three slot styles: glow, frame or fill
-- Shift + H over an item marks or unmarks it with your last highlight
-- Each item type keeps its own color, saved across restarts
-- `matchComponents` narrows a highlight to the exact item you hold
-- `/hl #RRGGBB`, `/hl clear` and `/hl list` still work if you prefer commands
+![What it does](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/h-what-it-does.png)
 
-![The highlight menu with item search, color palette and color picker](https://wiki.mycelium-gg.org/itemhighlighter/img/menu.png)
+#### Twenty full chests, and somewhere in there are your diamonds. ItemHighlighter lets you give any item a color, and from then on you spot it right away. It glows softly in your hotbar and in every inventory, and the icon and number stay easy to read.
 
-World outlines use the exact color you picked.
+#### It also gets a glowing outline when it lies on the ground or hangs in an item frame.
 
-## Install
+![A chest of mining loot where the highlighted diamonds and emeralds glow in their own colors](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/chest.png)
 
-Client side: install it in your own game.
+![How to use it](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/h-how-to-use-it.png)
 
-In 11 languages: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese and Simplified Chinese.
+#### Point at an item in any inventory, press **H** and choose a color. That's all. Press H in the world to mark the item you're holding, or search for items you don't even have yet.
 
-Requires [Mycel](https://www.curseforge.com/minecraft/mc-mods/mycel): install it alongside this mod. Minecraft 26.1 to 26.4 on Fabric and NeoForge, and 26.1 to 26.3 on Forge (26.4 follows once Forge supports it), Java 25. On Fabric you also need Fabric API.
+#### Shift + H marks or unmarks an item with your last color. Your choices are saved.
 
-Every setting and command is on the [wiki](https://wiki.mycelium-gg.org/itemhighlighter/).
+![Colors and effects](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/h-colors-and-effects.png)
 
-Also from MyCelium: [Brewing+](https://www.curseforge.com/minecraft/mc-mods/brewing-plus) · [Better Server List](https://www.curseforge.com/minecraft/mc-mods/better-server-list) · [AutoBlockRefiller](https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller)
+#### Choose from a palette, use the color picker or type a hex code, and see the result right away. Each item can have its own effect: solid, pulse, rainbow, candy cane or Christmas lights. In a slot you can show it as a glow, a frame or a filled square.
+
+![The highlight menu with item search, color palette and color picker](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/menu.png)
+
+![Commands](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/h-commands.png)
+
+- `/hl`: opens the menu
+- `/hl #FF0000`: gives the item in your hand that color
+- `/hl clear`: removes its highlight
+- `/hl list`: shows everything you've highlighted
+
+![How to install](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/h-how-to-install.png)
+
+#### Put ItemHighlighter and Mycel, the small library all our mods use, into your mods folder. On Fabric you also need Fabric API. It runs only in your own game, so it works on every server.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+- **Languages**: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese, Simplified Chinese
+
+#### Every detail is on the wiki.
+
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/itemhighlighter/)[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/row-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
+
+![More from MyCelium](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/h-more-from-mycelium.png)
+
+[![Brewing+](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/row-brewing.png)](https://www.curseforge.com/minecraft/mc-mods/brewing-plus)[![Better Server List](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/row-better-server-list.png)](https://www.curseforge.com/minecraft/mc-mods/better-server-list)[![AutoBlockRefiller](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/main/docs/img/page/row-autoblockrefiller.png)](https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller)

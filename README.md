@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/header.svg" alt="ItemHighlighter" width="100%">
-</p>
+![ItemHighlighter](docs/img/page/title.png)
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/item-highlighter-mod"><img src="https://img.shields.io/curseforge/dt/1730603?style=flat-square&logo=curseforge&logoColor=white&label=downloads&color=F16436" alt="CurseForge downloads"></a>
@@ -13,30 +11,79 @@
   <a href="https://github.com/MyCelium-GG/Item-Highlighter/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MyCelium-GG/Item-Highlighter?style=flat-square&color=F2C14E" alt="License"></a>
 </p>
 
-<a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/4d85e775f63a/docs/img/banners/mycel-required.svg" alt="Mycel is required: this mod needs the Mycel library to run. Install Mycel next to it, for the same Minecraft version and loader. Download it from CurseForge." width="100%"></a>
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/itemhighlighter/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
 
-![About the mod](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/about-the-mod.svg)
+![Highlighted items lying in the world with glowing outlines](docs/img/page/world-glow.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/about.svg" alt="ItemHighlighter Hover an item in any inventory and press H, pick a color and an effect, done: it gets a soft glow in the hotbar, offhand, inventories and containers, a glowing outline in the world (dropped items and item frames) and a colored ★ Highlighted tooltip line. Client side." width="100%">
+![What it does](docs/img/page/h-what-it-does.png)
 
-![Behavior](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/behavior.svg)
+Twenty full chests, and somewhere in there are your diamonds. ItemHighlighter lets you give any item a color, and from then on you spot it right away. It glows softly in your hotbar and in every inventory, and the icon and number stay easy to read.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/behavior-box.svg" alt="Highlights apply per item type: highlighting a diamond sword highlights every diamond sword (by registry id, e.g. minecraft:diamond_sword). Enable matchComponents to highlight only the exact held item instead (same enchantments, custom name, damage and other components). Dropped items and item frames holding highlighted items get a real glowing outline in the exact color you picked, using vanilla'" width="100%">
+It also gets a glowing outline when it lies on the ground or hangs in an item frame.
 
-![The menu](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/the-menu.svg)
+![A chest of mining loot where the highlighted diamonds and emeralds glow in their own colors](docs/img/page/chest.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/the-menu-box.svg" alt="Press H (rebindable under Controls, Inventory) to open it: over an item in any inventory for that item, or in the world for the held item. /hl opens it too. It looks like a vanilla screen: a grey window with inventory slots, normal Minecraft buttons and the creative inventory's scrollbar. One tab holds your highlights, the other searches every item, so you can mark things you don't have yet. Picki" width="100%">
+![How to use it](docs/img/page/h-how-to-use-it.png)
 
-![Commands](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/commands.svg)
+Point at an item in any inventory, press **H** and choose a color. That's all. Press H in the world to mark the item you're holding, or search for items you don't even have yet.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/commands-box.svg" alt="Command: /hl Hold the item and type (client command, no permissions needed): /hl #ff55aa — highlights the held item type in that color (also &#ff55aa; legacy codes like /hl &a or /hl §a work too; anything after the color, e.g. /hl &a&lMy Axe, is ignored). /hl — opens the menu. /hl clear — removes the held item type's highlight. /hl list — lists every highlighted item with a color swatch." width="100%">
+Shift + H marks or unmarks an item with your last color. Your choices are saved.
 
-![Anonymous stats](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/anonymous-stats.svg)
+![Colors and effects](docs/img/page/h-colors-and-effects.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/anonymous-stats-box.svg" alt="Item Highlighter sends anonymous stats (how many and which items get highlighted, and errors in its own code) to its FastStats project through Mycel. It follows Mycel's choice exactly: the one-time screen in your own game, shareStats / shareErrors in config/mycel.json on servers." width="100%">
+Choose from a palette, use the color picker or type a hex code, and see the result right away. Each item can have its own effect: solid, pulse, rainbow, candy cane or Christmas lights. In a slot you can show it as a glow, a frame or a filled square.
 
-![Configuration](https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/configuration.svg)
+![The highlight menu with item search, color palette and color picker](docs/img/page/menu.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/configuration-table.svg" alt="Configuration table: enabled, true, Master switch (also toggleable live via Mycel.setEnabled).; defaultColor, 0xFFA657, Default highlight color, packed hex RGB (0x000000-0xFFFFFF).; showTooltipLine, true, Append the colored ★ Highlighted tooltip line.; hotbarHighlight, true, Show the glow behind highlighted items in the hotbar, inventory and containers.; slotStyle, GLOW, GLOW, FRAME or FILL: how a highlighted slot loo" width="100%">
+![Commands](docs/img/page/h-commands.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Item-Highlighter/bd0f9f468546/docs/img/banners/configuration-box.svg" alt="Reload live with /mycel reload itemhighlighter. A config screen is available from the mod list on Forge and NeoForge." width="100%">
+- `/hl`: opens the menu
+- `/hl #FF0000`: gives the item in your hand that color
+- `/hl clear`: removes its highlight
+- `/hl list`: shows everything you've highlighted
+
+![How to install](docs/img/page/h-how-to-install.png)
+
+Put ItemHighlighter and Mycel, the small library all our mods use, into your mods folder. On Fabric you also need Fabric API. It runs only in your own game, so it works on every server.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+- **Languages**: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese, Simplified Chinese
+
+![Settings](docs/img/page/h-settings.png)
+
+The settings are in `config/itemhighlighter.json`. You can also change them in game: from the mod list, on Fabric with Mod Menu, or with `/mycel set itemhighlighter`.
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `true` | Master switch. Set it to `false` and the mod does nothing at all until you flip it back. |
+| `defaultColor` | `0xFFA657` | The color an item starts on in the menu before you pick one, as packed hex RGB (`0x000000`–`0xFFFFFF`). |
+| `showTooltipLine` | `true` | Append the colored `★ Highlighted` line to highlighted items' tooltips. Turn it off to keep just the glow. |
+| `hotbarHighlight` | `true` | Show the glow behind highlighted items in the hotbar, offhand, inventories, and containers. Turn it off to keep just the tooltip line and world glow. The menu has a switch for it. |
+| `slotStyle` | `GLOW` | What a highlighted slot looks like: `GLOW` (a soft glow with a bright edge), `FRAME` (only the edge) or `FILL` (an evenly tinted slot). The menu has a button for it. |
+| `worldGlow` | `true` | Give highlighted dropped items and item frames a glowing outline in the world, in the highlight's exact color. The menu has a switch for it. |
+| `animations` | `true` | Let the pulse, rainbow, candy cane and Christmas lights effects move. When off they stand still. |
+| `matchComponents` | `false` | Only highlight stacks identical to the held one (same enchantments, custom name, damage, and other components). Off means every item of the same type highlights. Highlights made in one mode only match in that mode. |
+
+![Anonymous stats](docs/img/page/h-anonymous-stats.png)
+
+ItemHighlighter can send anonymous stats and errors in its own code. In your own game a screen asks you first, and nothing is sent before you agree. On servers it is on unless the owner sets `shareStats` and `shareErrors` to `false` in `config/mycel.json`. Nothing is sent on the very first start. [What is sent](https://wiki.mycelium-gg.org/privacy#stats-itemhighlighter)
+
+Every detail is on the wiki.
+
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/itemhighlighter/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
+
+![More from MyCelium](docs/img/page/h-more-from-mycelium.png)
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/brewing-plus"><img src="docs/img/page/b-brewing.png" alt="Brewing+" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/better-server-list"><img src="docs/img/page/b-better-server-list.png" alt="Better Server List" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller"><img src="docs/img/page/b-autoblockrefiller.png" alt="AutoBlockRefiller" height="45"></a>
+</p>
