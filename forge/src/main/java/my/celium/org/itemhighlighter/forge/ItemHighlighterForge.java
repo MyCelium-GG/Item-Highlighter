@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
-import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -19,7 +18,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
  */
 @Mod(ItemHighlighterMod.ID)
 public final class ItemHighlighterForge {
-    public ItemHighlighterForge(@SuppressWarnings("unused") FMLJavaModLoadingContext context) {
+    public ItemHighlighterForge(FMLJavaModLoadingContext context) {
         if (!net.minecraftforge.fml.ModList.isLoaded("mycel")) {
             my.celium.org.itemhighlighter.MissingMycel.logOnce();
             if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
@@ -31,7 +30,7 @@ public final class ItemHighlighterForge {
         my.celium.org.itemhighlighter.ModGate.open();
         ItemHighlighterMod.init();
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+            context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory(
                             (Minecraft minecraft, Screen parent) -> ClientHooks.createConfigScreen(parent,
                                     ItemHighlighterMod.ID)));
